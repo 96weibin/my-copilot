@@ -54,10 +54,10 @@ user-invocable: true
 
 1. media URL 缺失时，直接问用户。
 2. ADO TC 号或链接缺失时，直接问用户。
-3. help KB 路径缺失时，先尝试从已知工作区或常见 KB 位置推断；找不到再问用户。
-4. project KB 路径缺失时，先尝试从当前项目或常见 `.github/kb` 位置推断；找不到再问用户。
+3. 先查阅 `~/.copilot/kb/README.md` 和相关页面；help KB 路径缺失时，尝试从已知工作区推断，确实需要时再问用户。
+4. project KB 为可选的只读上下文；可从当前项目推断，未找到时记录知识缺口，不创建项目 KB。
 5. 若用户给的是链接，优先从链接中解析 TC 标识，而不是再额外要求 plan/suite。
-6. 在这 4 类输入没有补齐到可执行状态前，不进入浏览器执行步骤。
+6. 在必需输入和执行前提没有补齐之前，不进入浏览器执行步骤；可选 KB 缺失本身不阻止执行。
 
 ## Preconditions
 
@@ -78,19 +78,19 @@ user-invocable: true
 
 1. media URL
 2. ADO TC 号或链接
-3. help KB 路径
-4. project KB 路径
+3. help KB 路径（可选）
+4. project KB 路径（可选）
 
 执行规则：
 
 1. 对 KB 路径先做自动发现，不要一上来就问用户。
-2. 只有在自动发现失败时，才向用户追问缺失路径。
+2. 仅在完成测试确实需要特定知识且自动发现失败时，向用户追问路径。
 3. 如果用户只提供 TC 号，也可以先继续读取 TC；不强制要求用户一开始就提供 plan 和 suite。
 4. 如果用户给出的信息指向多个 TC，暂停并要求用户收敛到单个 TC。
 
 ### Step 0 - Read Available Knowledge
 
-若用户提供 KB 路径，或自动发现到相关 KB，优先读取：
+先查阅 `~/.copilot/kb/README.md` 及与测试相关的全局页面。若用户提供 KB 路径，或自动发现到相关 KB，再按需读取：
 
 1. Help KB
 	- 目标模块页（例如 scheduling.md、aura.md）

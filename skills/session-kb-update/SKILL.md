@@ -9,7 +9,7 @@ user-invocable: true
 
 At the end of a development session, extract reusable patterns, bug fixes, and design decisions, then persist them into the appropriate KB pages.
 
-中文说明：session 结束时自动提炼知识写入 KB。支持两层：全局通用技术知识 (`~/.copilot/kb/`) + 项目专属知识 (`.github/kb/`)。
+中文说明：session 结束时提炼知识，默认写入全局 KB (`~/.copilot/kb/`)；只有用户明确要求时才写项目 KB。
 
 ## Goal
 
@@ -25,12 +25,9 @@ Read session artifacts (plan.md, SQL todos, checkpoints)
 Identify learnable content
         ↓
 Classify each item:
-  ├── Generic tech pattern (ag-Grid, Aurelia, TypeScript)?
-  │     → Write to ~/.copilot/kb/ (global, cross-project)
-  └── Project-specific pattern (EDS tokens, project routes)?
-        ↓ Does project have .github/kb/?
-        ├── Yes → Write to .github/kb/
-        └── No  → Write to ~/.copilot/kb/ with project tag
+  ├── Reusable cross-project pattern → global KB
+  └── Reusable project-specific pattern → global KB with project tag
+Explicit user request for project KB? → use the requested project location
         ↓
 Report what was written (or skipped)
 ```
@@ -49,22 +46,15 @@ Do **not** re-read full source files unless needed to extract a specific pattern
 
 ### Step 2 — Discover KB Structure
 
-1. Check if `.github/kb/` exists in the current project root.
-2. If yes, read `.github/kb/README.md` to understand available KB pages and existing sections.
-3. Also check `~/.copilot/kb/` for existing global KB pages.
+1. Read `~/.copilot/kb/README.md` and relevant existing global pages.
+2. Consult project documentation as optional read-only context.
+3. Use a project KB as the write target only when the user explicitly requests it.
 
 ### Step 3 — Classify and Route Content
 
-| Content Type | Global (`~/.copilot/kb/`) | Project (`.github/kb/`) |
-|---|---|---|
-| ag-Grid patterns, pitfalls | `ag-grid-patterns.md` | `pages/common-data-grid.md` (if exists) |
-| Design system tokens (EDS, MUI) | — | `projects/<project>.md` |
-| Aurelia / framework patterns | `aurelia-patterns.md` | `projects/aura.md` (if Aura) |
-| TypeScript / general coding tricks | `coding-patterns.md` | — |
-| Project-specific API / data model | — | `projects/<project>.md` |
-| i18n conventions | — | `projects/<project>.md` |
-
-**Priority**: prefer project KB when available; fall back to global.
+Route both general and project-specific reusable knowledge to the matching global page.
+Include the project name and evidence for project-specific entries. Create a focused page
+if needed, and update the global index. Use a project KB only on explicit request.
 
 Skip if:
 - Already documented in the target KB
@@ -73,9 +63,9 @@ Skip if:
 
 ### Step 4 — Write to KB (Append-only Rules)
 
-- **Always append**; never delete or rewrite existing correct content
+- Preserve existing correct content; revise it only when supported by current evidence
 - Place under most specific matching `##` section; create new section if no match
-- Update `Last Updated` date in metadata
+- Update an existing `Last Updated` field when present
 - Concise, factual language — include code examples when applicable
 - Keep each entry self-contained (understandable without session context)
 
@@ -84,7 +74,7 @@ Skip if:
 ```
 ✅ KB Updated:
 - ~/.copilot/kb/ag-grid-patterns.md → added "cellRenderer + valueFormatter conflict"
-- .github/kb/projects/aura.md → added EDS Badge token table
+- ~/.copilot/kb/aura-defect-patterns.md → added a project-specific rule
 
 ⏭ Skipped:
 - [item] — already documented / not reusable
@@ -96,26 +86,25 @@ If nothing new, say so clearly — no forced updates.
 
 - Do **not** ask for permission — write and report afterward
 - **Git: write files + `git add` only. Do NOT commit or push.** Tell the user what was staged and let them review before committing.
-- Do **not** write business-domain logic as general patterns— write and report afterward
-- Do **not** write business-domain logic as general patterns
+- Keep business-domain rules labeled with their project and domain.
 - If unsure → err on the side of **not** writing (quality over quantity)
 - Always check target KB page first to avoid duplicates
-- Prefer project KB when project has one
+- Default to global KB even if the project has its own KB.
 
 ## Global KB Files (`~/.copilot/kb/`)
 
 | File | What goes here |
 |---|---|
 | `ag-grid-patterns.md` | Column defs, renderer tricks, export pitfalls |
-| `aurelia-patterns.md` | Binding, component, lifecycle patterns |
+| `aurelia-form-patterns.md` | Aurelia form and validation patterns |
 | `coding-patterns.md` | General TypeScript/JS patterns and gotchas |
 | `eds-tokens.md` | Shared EDS/Shoelace token reference |
 
-Create the file if it doesn't exist — include a `# Title` and `## Metadata` header.
+Check the index before creating a page; update it whenever a new page is added.
 
 ## Project KB Files (`.github/kb/`)
 
-Discover dynamically from `.github/kb/` in the current project.
+Only write project KB files when explicitly requested. Discover them dynamically from the current project.
 Common Aura project files:
 - `pages/common-data-grid.md`
 - `pages/common-form-controls.md`

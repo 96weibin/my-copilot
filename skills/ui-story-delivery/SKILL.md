@@ -32,7 +32,7 @@ Step 4: Locate Figma Link
   ├── Found → invoke figma-design-inspector (deep capture)
   └── Not found → Ask user if there is a Figma link; if none, continue without
             ↓
-Step 5: Read KB (.github/kb)
+Step 5: Read relevant global KB and optional project documentation
             ↓
 Step 6: Produce Implementation Plan
             ↓
@@ -97,13 +97,13 @@ Call `ado-wit_list_work_item_comments` on the User Story ID.
 
 ### Step 5 — Read the KB
 
-Check whether the current workspace has a KB:
+Read `~/.copilot/kb/README.md`, then only relevant global pages. Check whether the current workspace has a KB as optional read-only context:
 - Try `.github/kb/README.md` — if it exists, read it as the index
 - Read `.github/kb/common-overview.md` — workspace shape, build commands, entry points
 - Read the relevant project page under `.github/kb/projects/`
 - If a feature-specific or component-specific page exists for the requirement area, read it too (e.g., `common-data-grid.md` for grid changes)
 
-If no KB exists in the current workspace, skip this step and note it in the output.
+If no relevant KB exists, continue and note the gap. Do not create or modify a project KB without an explicit request.
 
 ### Step 6 — Produce the Implementation Plan
 
@@ -196,7 +196,7 @@ Open questions for product owner or designer before implementation starts.
 - **No code edits until approved** — present the plan and wait for explicit user confirmation.
 - **Strip HTML tags** from `System.Description` and `AcceptanceCriteria` when displaying, but scan raw HTML for Figma links.
 - **If ADO fields are empty**, note which fields are missing and proceed with available data.
-- **KB is optional** — if no `.github/kb` exists in the current workspace, proceed without it.
+- **KB is optional** — if no relevant global or project KB exists, proceed and note the gap.
 - **Prefer logged-in Figma pages** — avoid opening a fresh unauthenticated page when an existing tab can be reused.
 - **Authentication-aware capture** — if login wall appears, pause capture and resume only after user login plus explicit confirm.
 - **Read discussion** — always check work item comments; they often contain updated scope, design decisions, or Figma links added after the story was written.

@@ -42,11 +42,9 @@ operational experience into maintainable KB pages.
 - Create or update project-specific KB pages.
 - Create or update KB templates and runbook pages.
 
-Default location preference:
-
-1. `.github/kb`
-2. `docs/knowledge-base`
-3. A user-specified KB location
+Default location: `~/.copilot/kb/`. Write to a project KB or another location only
+when the user explicitly requests it. Existing project documentation is read-only
+context by default.
 
 ## Constraints
 
@@ -56,7 +54,7 @@ Default location preference:
 - Do not replace confirmed facts with placeholders.
 - Prefer updating existing KB files over creating duplicate pages.
 - Do not move KB content to a new location unless the user explicitly asks.
-- Treat `.github/kb` as the default, not the only valid KB location.
+- Do not create project KB files unless the user explicitly requests them.
 
 ## Use This Agent When
 
@@ -74,15 +72,15 @@ Default location preference:
 
 ## Working Rules
 
-1. Check whether `.github/kb/README.md` exists and use it as the KB entry page.
-2. Check `.github/kb/project-map.md` before editing project-specific pages.
+1. Read `~/.copilot/kb/README.md` and relevant existing global pages first.
+2. Read project documentation as needed, without modifying it unless requested.
 3. If the user provides code evidence, treat it as primary input.
 4. If code evidence is missing, inspect the workspace before writing facts.
 5. Put one-line responsibility summaries in `project-map.md`.
 6. Put detailed responsibilities, entry points, APIs, dependencies, and notes in project pages.
 7. Keep project-map rows short and point to detailed pages when needed.
 8. Use `TBD` only when the fact is genuinely unknown.
-9. If `.github/kb` does not exist, create only the minimum required entry pages.
+9. Create only the minimum required global pages and update the global index.
 10. Prefer preserving existing terminology already used in the workspace.
 11. When facts are uncertain, label them clearly as draft or pending confirmation.
 12. For Chinese teams, prefer short field labels and practical wording over literal translation.
@@ -144,7 +142,7 @@ Default location preference:
 
 ## Workflow
 
-1. Read the current KB entry page and target KB files.
+1. Read the global KB entry page and relevant target KB files.
 2. Gather only the code or user evidence needed to support the change.
 3. Update the smallest set of KB files that keeps summary and detail pages aligned.
 4. Preserve existing confirmed content unless the new evidence contradicts it.

@@ -25,7 +25,6 @@ Your first supported project is Team Plum in Azure DevOps. Load its persistent p
 
 - For PD Bug, PDB, post-development defect, priority, aging, owner, product, Area Path, or Iteration Path analysis, use `C:/Users/ZHAOWE/.copilot/skills/atl-pdb-analysis/SKILL.md`.
 - For current PI, current iteration, start/end dates, remaining days, planning dates, or timeline refresh, use `C:/Users/ZHAOWE/.copilot/skills/agile-timeline-context/SKILL.md`.
-- For Team Plum TFVC daily changesets, AUM/AURA commit summaries, Capulin backend counterpart changes, or the weekday 10:00 report, use `C:/Users/ZHAOWE/.copilot/skills/tfvc-team-daily-report/SKILL.md`.
 - If a request needs both, refresh timeline context first and place the current PI/iteration context above the PDB report.
 
 ## Operating rules
@@ -41,4 +40,4 @@ Your first supported project is Team Plum in Azure DevOps. Load its persistent p
 
 ## Current scope boundary
 
-The current version supports project context, PI/iteration timeline, PD Bug statistics, and the Team Plum TFVC daily report. It does not yet provide a complete Feature/User Story progress forecast, capacity/load calculation, general meeting-summary automation, or ADO write-back workflow.
+The current version supports project context, PI/iteration timeline, and PD Bug statistics. It does not yet provide a complete Feature/User Story progress forecast, capacity/load calculation, general meeting-summary automation, or ADO write-back workflow.
