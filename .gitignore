@@ -6,6 +6,9 @@ logs/tfvc-team-daily-report/
 /logs/.copilot-log.lock
 /runtime-state/
 /mcp-config.json
+/installed-plugins.lock
+/settings.json.lock
+/telemetry/
 
 # VS Code Copilot local cache and metadata
 *.cache.json
